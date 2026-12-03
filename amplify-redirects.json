@@ -5,6 +5,16 @@
         "target": "https://wiremock.org"
     },
     {
+        "source": "/",
+        "status": "301",
+        "target": "https://www.wiremock.io/?utm_source=wiremock.org&utm_medium=referral&utm_campaign=hp-redirect"
+    },
+    {
+        "source": "/index.html",
+        "status": "301",
+        "target": "https://www.wiremock.io/?utm_source=wiremock.org&utm_medium=referral&utm_campaign=hp-redirect"
+    },
+    {
         "source": "/docs/android",
         "target": "/docs/solutions/android",
         "status": "301"
