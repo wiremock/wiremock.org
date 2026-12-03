@@ -24,6 +24,7 @@ export default defineConfig({
                 src: './src/assets/wiremock-oss-logo.png',
                 replacesTitle: true
             },
+            routeMiddleware: './src/routeData.ts',
             social: [
                 {
                     label: 'GitHub',
