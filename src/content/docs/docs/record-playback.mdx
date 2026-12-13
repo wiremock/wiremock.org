@@ -381,6 +381,29 @@ By default generated stubs will be set to persistent, meaning that they will be 
 
 Setting `persist` to `false` means that stubs will not be saved and will be deleted on the next reset.
 
+### Original URL of a recorded request
+
+Recordings and snapshots store the absolute URL from the request journal in
+`metadata.wiremock.originatingRequest.absoluteUrl` when it is available. For example, a request to
+`/resources?%24page=1` through a recording proxy can produce the following metadata:
+
+```json
+{
+  "wiremock": {
+    "originatingRequest": {
+      "absoluteUrl": "http://localhost:8080/resources?%24page=1"
+    }
+  }
+}
+```
+
+A custom `MappingsSource` can read this value in `save`. It includes the query string as captured by
+WireMock, including its order and encoding. WireMock still uses the mapping's request matchers for
+playback. When several equivalent requests become a scenario, each step carries its own URL.
+
+The URL can include sensitive query values. A recording transformer can redact the field before
+the mapping is saved.
+
 ### Repeats as scenarios
 
 What happens when the recorder sees two identical requests that produce different results?
