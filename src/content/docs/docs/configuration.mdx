@@ -97,8 +97,10 @@ WireMock uses the trust store for three purposes:
    presents a public certificate in this trust store
 2. As a proxy, WireMock will use the private key & certificate in this key store
    to authenticate its http client with target servers that require client auth
-3. As a proxy, WireMock will trust a target server if it presents a public
-   certificate in this trust store
+3. As a browser proxy, WireMock will trust a target server if it presents a public
+   certificate in this trust store. As a reverse proxy, WireMock does not verify
+   target certificates, so the trust store is not used for this purpose (see
+   [Trusting targets with invalid HTTPS certificates](../proxying/#trusting-targets-with-invalid-https-certificates))
 
 
 ## HTTP/2 configuration
