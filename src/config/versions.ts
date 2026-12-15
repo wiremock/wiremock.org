@@ -7,7 +7,7 @@
 
 export const VERSIONS = {
   // WireMock Java versions
-  WIREMOCK_STABLE: '3.13.2',
+  WIREMOCK_STABLE: '3.13.3',
   WIREMOCK_BETA: '4.0.0-beta.45',
   WIREMOCK_LEGACY: '2.31.0',
 
