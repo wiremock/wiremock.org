@@ -82,3 +82,35 @@ The WireMock NPM package is the WireMock standalone JAR packaged inside an NPM p
 The main benefit of packaging it inside an NPM package is that the user will only need access to an NPM registry to use it. This is often the situation when working behind firewalls in organizations.
 
 - [GitHUb Repository](https://github.com/wiremock/wiremock-npm)
+
+## WireMock Testcontainers for Node.js
+
+WireMock Testcontainers for Node.js runs WireMock in [Testcontainers](https://node.testcontainers.org/)
+with a fluent API modeled on the official [Java module](https://github.com/wiremock/wiremock-testcontainers-java).
+It can load stubs from directories, files or npm packages,
+reset state between tests without restarts,
+verify requests via the journal,
+and load extension JARs or TypeScript extensions.
+Note that this library is maintained outside the WireMock organization on GitHub.
+
+- [GitHub Repository](https://github.com/hella-labs/wiremock-testcontainers-nodejs)
+- [Documentation](https://hellalabs.dev/wiremock-testcontainers-nodejs/)
+
+```typescript
+import { WiremockContainer, type StartedWiremockContainer } from '@hellaweb3/wiremock-testcontainers-nodejs';
+
+let wiremock: StartedWiremockContainer;
+
+beforeAll(async () => {
+  wiremock = await new WiremockContainer().withMappings('./__mocks__/wiremock').start();
+  await wiremock.waitUntilReady();
+}, 120_000); // first image pull can be slow
+
+afterEach(() => wiremock.reset()); // fresh stubs and journal, no restart
+afterAll(() => wiremock?.stop());
+
+test('calls the payments API', async () => {
+  await fetch(`${wiremock.getUrl()}/payments`);
+  expect(await wiremock.countRequests({ method: 'GET', url: '/payments' })).toBe(1);
+});
+```
