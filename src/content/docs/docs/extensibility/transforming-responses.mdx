@@ -58,6 +58,20 @@ public static class ExampleTransformer implements ResponseDefinitionTransformerV
     }
 ```
 
+The definition you return replaces the stub's own. This example builds one from
+scratch, so any delay, fault, proxy or transformer settings on the stub are lost.
+To keep them, start from the original definition and change only what you need:
+
+```java
+@Override
+public ResponseDefinition transform(ServeEvent serveEvent) {
+    return ResponseDefinitionBuilder.like(serveEvent.getResponseDefinition())
+            .but()
+            .withBody("Transformed body")
+            .build();
+}
+```
+
 Transformer classes must have a no-args constructor unless you only
 intend to register them via an instance as described below.
 
