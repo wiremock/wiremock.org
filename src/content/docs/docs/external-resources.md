@@ -60,6 +60,10 @@ A Spring REST Docs integration for WireMock that generates WireMock stub mapping
 
 [https://github.com/epages-de/restdocs-wiremock](https://github.com/epages-de/restdocs-wiremock)
 
+### proxymock
+
+Export saved HTTP traffic from proxymock as WireMock stub mappings. [Run the example](https://github.com/speedscale/demo/tree/master/wiremock-export-demo) locally without calling the original API.
+
 ### WireMock Micronaut
 WireMock Micronaut drastically simplifies testing HTTP clients in Micronaut & jUnit 5 based integration tests.
 
